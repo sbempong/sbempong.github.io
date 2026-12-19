@@ -1,4 +1,4 @@
-name: Now feeds (Last.fm, AniList, Trakt, Hardcover)
+name: Now feeds (ListenBrainz, AniList, Trakt, Hardcover)
 
 on:
   schedule:
@@ -9,70 +9,52 @@ permissions:
   contents: write
 
 concurrency:
-  group: lastfm-recent
+  group: now-feeds
   cancel-in-progress: false
 
 jobs:
-  update:
+  music:
+    # Recently played from ListenBrainz: public listens, no key or secret needed. (Last.fm put its read
+    # API behind a paid Pro subscription on 1 December 2026.) A failure leaves data/recent.json unchanged.
     runs-on: ubuntu-latest
     steps:
-      - name: Check configuration
-        id: cfg
-        env:
-          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-          LASTFM_USER: ${{ vars.LASTFM_USER }}
-        run: |
-          if [ -z "$LASTFM_API_KEY" ] || [ -z "$LASTFM_USER" ]; then
-            echo "LASTFM_API_KEY secret or LASTFM_USER variable is not set; skipping."
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Check out
-        if: steps.cfg.outputs.enabled == 'true'
         uses: actions/checkout@v4
 
-      - name: Fetch recent tracks
-        if: steps.cfg.outputs.enabled == 'true'
+      - name: Fetch recent listens
         env:
-          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
-          LASTFM_USER: ${{ vars.LASTFM_USER }}
+          LISTENBRAINZ_USER: geekslyy
         run: |
           set -euo pipefail
-          # The key is passed only through curl's --data-urlencode and is never printed.
-          if ! curl -fsS --get "https://ws.audioscrobbler.com/2.0/" \
-              --data-urlencode "method=user.getRecentTracks" \
-              --data-urlencode "user=${LASTFM_USER}" \
-              --data-urlencode "api_key=${LASTFM_API_KEY}" \
-              --data-urlencode "limit=100" \
-              --data-urlencode "format=json" \
-              -o /tmp/raw.json 2>/dev/null; then
-            echo "Last.fm request failed; leaving data/recent.json unchanged."
+          api="https://api.listenbrainz.org/1/user/${LISTENBRAINZ_USER}"
+          rm -f /tmp/listens.json /tmp/now.json
+          # Check the HTTP status rather than curl's exit code (some curl versions exit 0 on a 404 with --retry).
+          code=$(curl -sS --retry 2 -o /tmp/listens.json -w '%{http_code}' "${api}/listens?count=100" || true)
+          if [ "$code" != "200" ] || ! jq -e '.payload.listens | type == "array"' /tmp/listens.json >/dev/null 2>&1; then
+            echo "::warning title=ListenBrainz::Could not read ${LISTENBRAINZ_USER}'s listens (HTTP ${code:-none}): $(head -c 200 /tmp/listens.json 2>/dev/null || true). data/recent.json left unchanged."
             exit 0
           fi
-          if jq -e '.error' /tmp/raw.json >/dev/null; then
-            echo "Last.fm returned an error: $(jq -r '.message // "unknown"' /tmp/raw.json)"
-            exit 0
-          fi
-          # Art: 'extralarge' (300 px), else 'large' (174 px), else 'medium'; artSmall is the 174 px
-          # version for srcset. Empty urls and the default star placeholder
-          # (hash 2a96cbd8b46e442fc41c2b86b821562f) count as missing -> null.
-          # Output: tracks (latest 4, for the Home line) and albums (latest 6 distinct albums).
-          jq '
-            def good: (. // "") as $u | if ($u == "" or ($u | contains("2a96cbd8b46e442fc41c2b86b821562f"))) then null else $u end;
-            def pick($s): ([.image[]? | select(.size == $s) | .["#text"] | good] | map(select(. != null)) | .[0]);
-            def enc: @uri | gsub("%20"; "+");
-            [ (.recenttracks.track // []) | (if type == "array" then .[] else . end) | {
-                title: .name,
-                artist: (.artist["#text"] // .artist.name // ""),
-                album: ((.album["#text"] // "") | if . == "" then null else . end),
-                art: (pick("extralarge") // pick("large") // pick("medium")),
-                artSmall: (pick("large") // pick("medium")),
-                url: .url,
-                nowPlaying: ((.["@attr"].nowplaying // "") == "true"),
-                playedAt: (if .date.uts then (.date.uts | tonumber | todate) else null end)
-              } | select(.title != null and .title != "") ] as $t
+          code=$(curl -sS --retry 2 -o /tmp/now.json -w '%{http_code}' "${api}/playing-now" || true)
+          [ "$code" = "200" ] || echo '{}' > /tmp/now.json
+          # Art: Cover Art Archive thumbnails (500 px, and 250 px for srcset) when ListenBrainz has matched the
+          # listen to a release with cover art; otherwise null. Links: the album page on ListenBrainz and the
+          # recording on MusicBrainz, when matched. Output: tracks (latest 4, for the Home line) and albums
+          # (latest 6 distinct albums).
+          jq -n --slurpfile l /tmp/listens.json --slurpfile n /tmp/now.json '
+            def caa($m; $s): if ($m.caa_release_mbid // "") != "" and $m.caa_id != null
+              then "https://coverartarchive.org/release/\($m.caa_release_mbid)/\($m.caa_id)-\($s).jpg" else null end;
+            def track($now): (.track_metadata // {}) as $t | ($t.mbid_mapping // {}) as $m | ($t.additional_info // {}) as $i | {
+                title: $t.track_name,
+                artist: ($t.artist_name // ""),
+                album: (($t.release_name // "") | if . == "" then null else . end),
+                art: caa($m; 500),
+                artSmall: caa($m; 250),
+                url: (($m.recording_mbid // $i.recording_mbid) as $r | if $r then "https://musicbrainz.org/recording/" + $r else null end),
+                albumUrl: (($m.release_group_mbid // $i.release_group_mbid) as $g | if $g then "https://listenbrainz.org/album/" + $g + "/" else null end),
+                nowPlaying: $now,
+                playedAt: (if $now or .listened_at == null then null else (.listened_at | todate) end)
+              } | select(.title != null and .title != "");
+            ([ ($n[0].payload.listens // [])[] | track(true) ] + [ ($l[0].payload.listens // [])[] | track(false) ]) as $t
             # Albums: group by main artist (before any ", ", " & " or "feat") + album, so featured-artist
             # variants merge; tracks with no album group by title; newest play first; shortest artist credit shown.
             | ($t | reduce .[] as $x ([];
@@ -80,19 +62,20 @@ jobs:
                 | (map(.key) | index($k)) as $i
                 | if $i == null then . + [{key: $k, album: ($x.album // $x.title), artist: $x.artist, isTrack: ($x.album == null),
                       art: $x.art, artSmall: $x.artSmall,
-                      url: (if $x.album then "https://www.last.fm/music/" + ($x.artist | enc) + "/" + ($x.album | enc) else $x.url end),
+                      url: (if $x.album then $x.albumUrl else $x.url end),
                       titles: [$x.title | ascii_downcase], plays: 1, lastPlayedAt: $x.playedAt,
                       nowPlaying: $x.nowPlaying, nowTrack: (if $x.nowPlaying then $x.title else null end)}]
                   else .[$i] |= (.plays += 1 | .titles = ((.titles + [$x.title | ascii_downcase]) | unique)
                       | .artist = (if ($x.artist | length) < (.artist | length) then $x.artist else .artist end)
-                      | .art = (.art // $x.art) | .artSmall = (.artSmall // $x.artSmall) | .lastPlayedAt = (.lastPlayedAt // $x.playedAt)) end)
+                      | .art = (.art // $x.art) | .artSmall = (.artSmall // $x.artSmall) | .url = (.url // (if $x.album then $x.albumUrl else $x.url end))
+                      | .lastPlayedAt = (.lastPlayedAt // $x.playedAt)) end)
               | map(.songs = (.titles | length) | del(.key, .titles)) | .[:6]) as $albums
-            | { tracks: $t[:4], albums: $albums }' /tmp/raw.json > /tmp/recent.json
+            | { tracks: $t[:4], albums: $albums }' > /tmp/recent.json
           mkdir -p data
           cp /tmp/recent.json data/recent.json
+          jq -c '{tracks: (.tracks | length), albums: (.albums | length)}' data/recent.json
 
       - name: Commit if changed
-        if: steps.cfg.outputs.enabled == 'true'
         run: |
           if git diff --quiet -- data/recent.json; then
             echo "No change."
@@ -106,7 +89,7 @@ jobs:
           exit 1
 
   anilist:
-    # Independent of the Last.fm job: no secret needed, and a failure here never touches data/recent.json.
+    # Independent of the music job: no secret needed, and a failure here never touches data/recent.json.
     runs-on: ubuntu-latest
     steps:
       - name: Check out
@@ -121,10 +104,10 @@ jobs:
           for t in ANIME MANGA; do
             body=$(jq -cn --arg q "$q" --arg u "$ANILIST_USER" --arg t "$t" '{query:$q,variables:{u:$u,t:$t}}')
             if ! curl -fsS --retry 2 https://graphql.anilist.co -H 'Content-Type: application/json' -H 'Accept: application/json' -d "$body" -o "/tmp/$t.json"; then
-              echo "AniList request for $t failed; leaving data/anilist.json unchanged."; exit 0
+              echo "::warning title=AniList::Request for $t failed; leaving data/anilist.json unchanged."; exit 0
             fi
             if ! jq -e '.data.MediaListCollection' "/tmp/$t.json" >/dev/null || jq -e '.errors' "/tmp/$t.json" >/dev/null; then
-              echo "AniList returned an error for $t: $(jq -c '.errors // "no data"' "/tmp/$t.json")"; exit 0
+              echo "::warning title=AniList::Error for $t: $(jq -c '.errors // "no data"' "/tmp/$t.json")"; exit 0
             fi
           done
           # Compact, key-stable output so an unchanged list never produces a formatting-only commit.
@@ -197,7 +180,7 @@ jobs:
           t() { api "users/${TRAKT_USER}/$1"; }
           # Trakt sits behind a shared CDN cache (s-maxage 3600); a per-run query value gets fresh data.
           cb=$(date +%s)
-          if ! t "history?limit=250&extended=images&cb=${cb}" > /tmp/history.json; then echo "Trakt history request failed; leaving data/trakt.json unchanged."; exit 0; fi
+          if ! t "history?limit=250&extended=images&cb=${cb}" > /tmp/history.json; then echo "::warning title=Trakt::History request failed; leaving data/trakt.json unchanged."; exit 0; fi
           # /watching answers 204 (empty body) when nothing is playing.
           t "watching?extended=images&cb=${cb}" > /tmp/watching.json || echo "" > /tmp/watching.json
           [ -s /tmp/watching.json ] || echo 'null' > /tmp/watching.json
@@ -269,10 +252,10 @@ jobs:
           q='query($u:citext!){users(where:{username:{_eq:$u}},limit:1){user_books(where:{status_id:{_in:[2,3]}},order_by:{updated_at:desc},limit:300){status_id rating updated_at book{title slug image{url} contributions(limit:2){author{name}}} user_book_reads(order_by:{finished_at:desc_nulls_last},limit:1){started_at finished_at}}}}'
           body=$(jq -cn --arg q "$q" --arg u "$HARDCOVER_USER" '{query:$q,variables:{u:$u}}')
           if ! curl -fsS --retry 2 https://api.hardcover.app/v1/graphql -H "content-type: application/json" -H "authorization: $AUTH" -d "$body" -o /tmp/hc.json 2>/dev/null; then
-            echo "Hardcover request failed; leaving data/books.json unchanged."; exit 0
+            echo "::warning title=Hardcover::Request failed; leaving data/books.json unchanged."; exit 0
           fi
           if jq -e '.errors' /tmp/hc.json >/dev/null || ! jq -e '.data.users[0]' /tmp/hc.json >/dev/null; then
-            echo "Hardcover returned an error: $(jq -c '.errors[0].message // "no user"' /tmp/hc.json)"; exit 0
+            echo "::warning title=Hardcover::Error: $(jq -c '.errors[0].message // "no user"' /tmp/hc.json)"; exit 0
           fi
           jq -c '
             def good: (. // "") as $u | if ($u | test("^https://")) then $u else null end;

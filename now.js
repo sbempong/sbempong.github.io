@@ -1,4 +1,4 @@
-/* "Now" tab: Recently played (data/recent.json, Last.fm) and Currently watching / reading
+/* "Now" tab: Recently played (data/recent.json, ListenBrainz) and Currently watching / reading
    (data/anilist.json, AniList), Movies and TV (data/trakt.json, Trakt), Books (data/books.json,
    Hardcover), plus the one-line "Now playing" / "Last played" link on Home.
    Each block hides when empty; a missing or broken file hides only its own blocks. The Home line
@@ -6,8 +6,8 @@
 (function(){'use strict';
 if(!window.fetch)return;
 var CAP=6;/* every swipe row shows at most 6 entries, most recent first (page weight) */
-var STAR='2a96cbd8b46e442fc41c2b86b821562f';
-function okUrl(u){return typeof u==='string'&&/^https:\/\//.test(u)&&u.indexOf(STAR)<0?u:null}
+var STALE=14*86400000;/* music with no play in 14 days is hidden rather than shown as "recent" */
+function okUrl(u){return typeof u==='string'&&/^https:\/\//.test(u)?u:null}
 function get(name,url){return window[name]||fetch(url,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function sr(text){return el('span','sr',text)}
@@ -34,19 +34,21 @@ function empty(){var any=['recent','tv','anilist','books'].some(function(id){ret
 /* album card: cover, album, artist, "N songs", last played (or a Now playing badge with the track) */
 function plural(n,w){return n+' '+w+(n===1?'':'s')}
 function album(x){var li=el('li'),href=okUrl(x.url),a=href?el('a','card sc'):el('div','card sc');if(href){a.href=href;a.target='_blank';a.rel='noopener'}
- a.appendChild(cover([[x.artSmall,174],[x.art,300]],'(max-width:699px) 40vw, 172px',300,300,'note'));
+ a.appendChild(cover([[x.artSmall,250],[x.art,500]],'(max-width:699px) 40vw, 172px',300,300,'note'));
  var m=el('span','meta');if(x.nowPlaying){var bp=el('span','badge');bp.appendChild(eq());bp.appendChild(document.createTextNode('Now playing'));m.appendChild(bp);if(x.nowTrack)m.appendChild(el('span','nt',x.nowTrack))}
  m.appendChild(el('span','ti',x.album));m.appendChild(el('span','ar',x.artist));
  var n=Math.max(1,parseInt(x.songs,10)||1);m.appendChild(el('span','al',x.isTrack?'Single track':plural(n,'song')));
  if(!x.nowPlaying&&x.lastPlayedAt){var tm=el('time','when',ago(x.lastPlayedAt));tm.dateTime=x.lastPlayedAt;m.appendChild(tm)}
- if(href)m.appendChild(sr(' (opens Last.fm in a new tab)'));a.appendChild(m);li.appendChild(a);return li}
+ if(href)m.appendChild(sr(' (opens '+(/musicbrainz\.org/.test(href)?'MusicBrainz':'ListenBrainz')+' in a new tab)'));a.appendChild(m);li.appendChild(a);return li}
 /* older data files only have tracks: group them here the same way the workflow does */
 function group(tr){var out=[],by={};tr.forEach(function(t){var k=t.artist.toLowerCase().split(', ')[0].split(' & ')[0].split(' feat')[0].split(' ft.')[0]+'|'+(t.album?'a:'+t.album.toLowerCase():'t:'+t.title.toLowerCase()),g=by[k];
- if(!g){g=by[k]={album:t.album||t.title,artist:t.artist,isTrack:!t.album,art:t.art,artSmall:t.artSmall,url:t.album?'https://www.last.fm/music/'+encodeURIComponent(t.artist).replace(/%20/g,'+')+'/'+encodeURIComponent(t.album).replace(/%20/g,'+'):t.url,titles:{},lastPlayedAt:t.playedAt,nowPlaying:!!t.nowPlaying,nowTrack:t.nowPlaying?t.title:null};out.push(g)}
- g.titles[t.title.toLowerCase()]=1;if(t.artist.length<g.artist.length)g.artist=t.artist;g.lastPlayedAt=g.lastPlayedAt||t.playedAt;g.art=g.art||t.art;g.artSmall=g.artSmall||t.artSmall});
+ if(!g){g=by[k]={album:t.album||t.title,artist:t.artist,isTrack:!t.album,art:t.art,artSmall:t.artSmall,url:t.album?t.albumUrl||null:t.url||null,titles:{},lastPlayedAt:t.playedAt,nowPlaying:!!t.nowPlaying,nowTrack:t.nowPlaying?t.title:null};out.push(g)}
+ g.titles[t.title.toLowerCase()]=1;if(t.artist.length<g.artist.length)g.artist=t.artist;g.lastPlayedAt=g.lastPlayedAt||t.playedAt;g.url=g.url||(t.album?t.albumUrl:t.url)||null;g.art=g.art||t.art;g.artSmall=g.artSmall||t.artSmall});
  return out.map(function(g){g.songs=Object.keys(g.titles).length;return g})}
 function music(d){var tr=(d&&Array.isArray(d.tracks)?d.tracks:[]).filter(function(t){return t&&t.title&&t.artist});
  var al=(d&&Array.isArray(d.albums)?d.albums:group(tr)).filter(function(x){return x&&x.album&&x.artist}).slice(0,CAP);
+ var live=tr.concat(al).some(function(x){return x.nowPlaying}),last=Math.max.apply(null,[0].concat(tr.concat(al).map(function(x){return Date.parse(x.playedAt||x.lastPlayedAt)||0})));
+ if(!live&&Date.now()-last>STALE){tr=[];al=[]}
  block('recent',al.map(album));line(tr[0]);return al.length}
 
 var uid=0;
@@ -72,7 +74,7 @@ function anilist(d){if(!d||typeof d!=='object')throw 0;var all=media(d.watching,
  block('anilist',all.filter(function(x){return keep.indexOf(x)>=0}).map(function(x){return show(x.m,x.ep)}))}
 
 /* Home line: "Now playing: X by Y" or "Last played: X by Y"; the space is reserved in CSS */
-function line(t){var p=document.getElementById('np-line');if(!p||!t)return;var a=p.querySelector('a');
+function line(t){var p=document.getElementById('np-line');if(!p)return;if(!t){p.classList.remove('on');return}var a=p.querySelector('a');
  p.querySelector('.np-k').textContent=t.nowPlaying?'Now playing':'Last played';p.querySelector('.np-v').textContent=t.title+' by '+t.artist;a.title=p.textContent;p.classList.add('on')}
 var go=document.querySelector('#np-line a');if(go)go.addEventListener('click',function(e){var tab=document.getElementById('t-now');if(!tab)return;e.preventDefault();tab.click();scrollTo(0,0);document.getElementById('now').focus({preventScroll:true})});
 
@@ -117,12 +119,15 @@ function cached(name,fn){var k='live:v1:'+name;try{var c=JSON.parse(sessionStora
  return fn().then(function(d){try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),d:d}))}catch(e){}return d})}
 function fetchJ(url,opt){var ac=window.AbortController?new AbortController():null,o=opt||{};if(ac){o.signal=ac.signal;setTimeout(function(){ac.abort()},8000)}
  return fetch(url,o).then(function(r){if(r.status===204)return null;if(!r.ok)throw new Error('http '+r.status);return r.json()})}
-function liveLastfm(){if(!LV.lastfmKey)return Promise.reject(0);
- return cached('lastfm',function(){return fetchJ('https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&format=json&limit=100&user='+encodeURIComponent(LV.lastfmUser)+'&api_key='+encodeURIComponent(LV.lastfmKey)).then(function(j){
-  if(!j||j.error||!j.recenttracks)throw 0;var raw=j.recenttracks.track;raw=Array.isArray(raw)?raw:raw?[raw]:[];
-  var tr=raw.map(function(t){var by={};(t.image||[]).forEach(function(i){if(i&&i.size)by[i.size]=okUrl(i['#text'])});
-   return {title:t.name,artist:(t.artist&&(t.artist['#text']||t.artist.name))||'',album:(t.album&&t.album['#text'])||null,art:by.extralarge||by.large||by.medium||null,artSmall:by.large||by.medium||null,url:t.url,
-    nowPlaying:!!(t['@attr']&&t['@attr'].nowplaying==='true'),playedAt:t.date&&t.date.uts?new Date(t.date.uts*1000).toISOString().replace('.000',''):null}}).filter(function(t){return t.title&&t.artist});
+function liveListenbrainz(){if(!LV.listenbrainzUser)return Promise.reject(0);var U='https://api.listenbrainz.org/1/user/'+encodeURIComponent(LV.listenbrainzUser)+'/';
+ return cached('listenbrainz',function(){return Promise.all([fetchJ(U+'playing-now').catch(function(){return null}),fetchJ(U+'listens?count=100')]).then(function(r){
+  if(!r[1]||!r[1].payload||!Array.isArray(r[1].payload.listens))throw 0;
+  function caa(m,s){return m.caa_release_mbid&&m.caa_id?'https://coverartarchive.org/release/'+m.caa_release_mbid+'/'+m.caa_id+'-'+s+'.jpg':null}
+  function track(l,now){var t=l.track_metadata||{},m=t.mbid_mapping||{},i=t.additional_info||{},rec=m.recording_mbid||i.recording_mbid,rg=m.release_group_mbid||i.release_group_mbid;
+   return {title:t.track_name,artist:t.artist_name||'',album:t.release_name||null,art:caa(m,500),artSmall:caa(m,250),url:rec?'https://musicbrainz.org/recording/'+rec:null,albumUrl:rg?'https://listenbrainz.org/album/'+rg+'/':null,
+    nowPlaying:now,playedAt:!now&&l.listened_at?new Date(l.listened_at*1000).toISOString().replace('.000',''):null}}
+  var np=r[0]&&r[0].payload&&Array.isArray(r[0].payload.listens)?r[0].payload.listens:[];
+  var tr=np.map(function(l){return track(l,true)}).concat(r[1].payload.listens.map(function(l){return track(l,false)})).filter(function(t){return t.title&&t.artist});
   return {tracks:tr.slice(0,4),albums:group(tr).slice(0,10)}})})}
 var AQ='entries{progress updatedAt media{id siteUrl title{english romaji} coverImage{medium large extraLarge} episodes chapters status nextAiringEpisode{episode} description(asHtml:false)}}';
 function plain(d){if(!d)return null;var t=document.createElement('textarea');t.innerHTML=String(d).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]*>/g,'');var s=t.value.replace(/\(Source:[^)]*\)/g,'').replace(/\s+/g,' ').trim();
@@ -166,7 +171,7 @@ function defer(row){if(!window.IntersectionObserver)return;var io=row._io||(row.
   if(i.srcset){i.dataset.srcset=i.srcset;i.dataset.sizes=i.sizes;i.removeAttribute('srcset')}i.dataset.src=i.src;i.removeAttribute('src');io.observe(i)})}
 function upd(r){if(!r._p)return;var max=r.scrollWidth-r.clientWidth-2;r._p.disabled=r.scrollLeft<=2;r._n.disabled=r.scrollLeft>=max;r.parentNode.classList.toggle('scrolls',max>0)}
 var rz2;addEventListener('resize',function(){clearTimeout(rz2);rz2=setTimeout(rows,150)});
-var pm=feed('__rp','data/recent.json',music,liveLastfm,function(){document.getElementById('recent').hidden=true});
+var pm=feed('__rp','data/recent.json',music,liveListenbrainz,function(){document.getElementById('recent').hidden=true});
 var pa=feed('__al','data/anilist.json',anilist,liveAnilist,function(){document.getElementById('anilist').hidden=true});
 var pt=feed('__tk','data/trakt.json',trakt,liveTrakt,function(){document.getElementById('tv').hidden=true});
 var pb=get('__bk','data/books.json').then(books).catch(function(){document.getElementById('books').hidden=true});
