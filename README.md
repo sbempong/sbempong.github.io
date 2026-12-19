@@ -33,7 +33,7 @@ Secrets and variables live in the repository settings under Actions. A missing s
 
 ListenBrainz, AniList and Trakt are also fetched live by `now.js` using the public values in `config.js`, with the committed JSON as the fallback. Hardcover is JSON-only because its token is private. Music with no play in the last 14 days is hidden rather than shown as recent.
 
-Music moved from Last.fm to ListenBrainz because, from 1 December 2026, Last.fm's read API only works for keys whose owner pays for Last.fm Pro. Plays reach ListenBrainz from any scrobbler that supports it (for example Web Scrobbler or Pano Scrobbler). Album art comes from the Cover Art Archive when ListenBrainz has matched the play to a MusicBrainz release.
+Music moved from Last.fm to ListenBrainz because, from 1 December 2026, Last.fm's read API only works for keys whose owner pays for Last.fm Pro. Plays reach ListenBrainz through its Last.fm connection (ListenBrainz settings, Connect services, Last.fm): Apple Music still scrobbles to Last.fm, which stays free, and ListenBrainz copies new scrobbles every few minutes. Last.fm's "Hide recent listening information" privacy setting must stay off. Don't also connect Spotify directly in ListenBrainz if Spotify scrobbles to Last.fm, or plays will be counted twice. Album art comes from the Cover Art Archive when ListenBrainz has matched the play to a MusicBrainz release.
 
 ## Link check
 
