@@ -21,8 +21,9 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # Relative links (/cropweather/) resolve against the live site. Some social networks answer
-          # bots with 403/429/999 even when the page exists, so those count as alive.
-          args: --no-progress --base-url https://sbempong.github.io --accept 200..=299,403,429,999 index.html README.md CREDITS.md
+          # bots with 403/429/999 even when the page exists, so those count as alive. Trakt drops bot
+          # connections outright (HTTP/2 protocol error), so it is skipped.
+          args: --no-progress --base-url https://sbempong.github.io --accept 200..=299,403,429,999 --exclude '^https://trakt\.tv/' index.html README.md CREDITS.md
           fail: false
 
       - name: Open an issue when links are broken
