@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Fetch recent listens
         env:
@@ -93,7 +93,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Fetch AniList lists
         env:
@@ -167,7 +167,7 @@ jobs:
 
       - name: Check out
         if: steps.cfg.outputs.enabled == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Fetch Trakt watching and history
         if: steps.cfg.outputs.enabled == 'true'
@@ -238,7 +238,7 @@ jobs:
 
       - name: Check out
         if: steps.cfg.outputs.enabled == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Fetch Hardcover library
         if: steps.cfg.outputs.enabled == 'true'
