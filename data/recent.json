@@ -9,40 +9,40 @@
       "url": null,
       "albumUrl": null,
       "nowPlaying": false,
-      "playedAt": "2026-12-19T12:10:38Z"
+      "playedAt": "2026-12-19T15:31:40Z"
     },
     {
-      "title": "Earth To Sea",
-      "artist": "M83",
-      "album": "Fantasy (Deluxe)",
-      "art": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-250.jpg",
-      "url": "https://musicbrainz.org/recording/55473d7b-2edd-49ea-8ca8-afe0f6b8a4c7",
-      "albumUrl": "https://listenbrainz.org/album/f9f36abd-2bb7-4586-b422-26ae2287eb4a/",
+      "title": "Highs 2 Lows",
+      "artist": "Nujabes, Cise Starr",
+      "album": "Metaphorical Music",
+      "art": null,
+      "artSmall": null,
+      "url": null,
+      "albumUrl": null,
       "nowPlaying": false,
-      "playedAt": "2026-12-19T10:22:15Z"
+      "playedAt": "2026-12-19T15:27:02Z"
     },
     {
-      "title": "Oceans Niagara",
-      "artist": "M83",
-      "album": "Fantasy (Deluxe)",
-      "art": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-250.jpg",
-      "url": "https://musicbrainz.org/recording/7b3afbd0-de73-449c-851e-0654c171c48a",
-      "albumUrl": "https://listenbrainz.org/album/f9f36abd-2bb7-4586-b422-26ae2287eb4a/",
+      "title": "Highs 2 Lows",
+      "artist": "Nujabes, Cise Starr",
+      "album": "Metaphorical Music",
+      "art": null,
+      "artSmall": null,
+      "url": null,
+      "albumUrl": null,
       "nowPlaying": false,
-      "playedAt": "2026-12-19T10:06:57Z"
+      "playedAt": "2026-12-19T15:22:24Z"
     },
     {
-      "title": "Water Deep",
-      "artist": "M83",
-      "album": "Fantasy (Deluxe)",
-      "art": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-250.jpg",
-      "url": "https://musicbrainz.org/recording/deaeb144-2d69-46bf-95b5-0637f262ebcd",
-      "albumUrl": "https://listenbrainz.org/album/f9f36abd-2bb7-4586-b422-26ae2287eb4a/",
+      "title": "Highs 2 Lows",
+      "artist": "Nujabes, Cise Starr",
+      "album": "Metaphorical Music",
+      "art": null,
+      "artSmall": null,
+      "url": null,
+      "albumUrl": null,
       "nowPlaying": false,
-      "playedAt": "2026-12-19T10:02:52Z"
+      "playedAt": "2026-12-19T15:17:46Z"
     }
   ],
   "albums": [
@@ -53,8 +53,8 @@
       "art": null,
       "artSmall": null,
       "url": null,
-      "plays": 1,
-      "lastPlayedAt": "2026-12-19T12:10:38Z",
+      "plays": 40,
+      "lastPlayedAt": "2026-12-19T15:31:40Z",
       "nowPlaying": false,
       "nowTrack": null,
       "songs": 1
@@ -66,11 +66,11 @@
       "art": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-500.jpg",
       "artSmall": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-250.jpg",
       "url": "https://listenbrainz.org/album/f9f36abd-2bb7-4586-b422-26ae2287eb4a/",
-      "plays": 3,
-      "lastPlayedAt": "2026-12-19T10:22:15Z",
+      "plays": 8,
+      "lastPlayedAt": "2026-12-19T10:26:32Z",
       "nowPlaying": false,
       "nowTrack": null,
-      "songs": 3
+      "songs": 5
     },
     {
       "album": "I Wrote You A Letter",
@@ -79,7 +79,7 @@
       "art": null,
       "artSmall": null,
       "url": null,
-      "plays": 4,
+      "plays": 7,
       "lastPlayedAt": "2026-12-19T09:54:21Z",
       "nowPlaying": false,
       "nowTrack": null,
@@ -118,11 +118,11 @@
       "art": "https://coverartarchive.org/release/e581070c-0d27-4b62-a7aa-d465789285d9/42527657863-500.jpg",
       "artSmall": "https://coverartarchive.org/release/e581070c-0d27-4b62-a7aa-d465789285d9/42527657863-250.jpg",
       "url": "https://listenbrainz.org/album/71a56463-11cf-4c0d-96cf-75c9acf53191/",
-      "plays": 24,
+      "plays": 6,
       "lastPlayedAt": "2026-12-14T20:10:03Z",
       "nowPlaying": false,
       "nowTrack": null,
-      "songs": 8
+      "songs": 6
     }
   ]
 }
