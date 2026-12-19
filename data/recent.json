@@ -9,6 +9,17 @@
       "url": null,
       "albumUrl": null,
       "nowPlaying": false,
+      "playedAt": "2026-12-19T17:38:40Z"
+    },
+    {
+      "title": "Highs 2 Lows",
+      "artist": "Nujabes, Cise Starr",
+      "album": "Metaphorical Music",
+      "art": null,
+      "artSmall": null,
+      "url": null,
+      "albumUrl": null,
+      "nowPlaying": false,
       "playedAt": "2026-12-19T15:31:40Z"
     },
     {
@@ -32,17 +43,6 @@
       "albumUrl": null,
       "nowPlaying": false,
       "playedAt": "2026-12-19T15:22:24Z"
-    },
-    {
-      "title": "Highs 2 Lows",
-      "artist": "Nujabes, Cise Starr",
-      "album": "Metaphorical Music",
-      "art": null,
-      "artSmall": null,
-      "url": null,
-      "albumUrl": null,
-      "nowPlaying": false,
-      "playedAt": "2026-12-19T15:17:46Z"
     }
   ],
   "albums": [
@@ -53,8 +53,8 @@
       "art": null,
       "artSmall": null,
       "url": null,
-      "plays": 40,
-      "lastPlayedAt": "2026-12-19T15:31:40Z",
+      "plays": 41,
+      "lastPlayedAt": "2026-12-19T17:38:40Z",
       "nowPlaying": false,
       "nowTrack": null,
       "songs": 1
@@ -66,7 +66,7 @@
       "art": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-500.jpg",
       "artSmall": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-250.jpg",
       "url": "https://listenbrainz.org/album/f9f36abd-2bb7-4586-b422-26ae2287eb4a/",
-      "plays": 8,
+      "plays": 10,
       "lastPlayedAt": "2026-12-19T10:26:32Z",
       "nowPlaying": false,
       "nowTrack": null,
