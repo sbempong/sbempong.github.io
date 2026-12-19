@@ -1,51 +1,90 @@
 {
   "tracks": [
     {
-      "title": "327 (feat. Tyler, The Creator & Billie Essco)",
-      "artist": "Westside Gunn & Joey Bada$$",
-      "album": "Pray for Paris",
+      "title": "Highs 2 Lows",
+      "artist": "Nujabes, Cise Starr",
+      "album": "Metaphorical Music",
       "art": null,
       "artSmall": null,
       "url": null,
       "albumUrl": null,
       "nowPlaying": false,
-      "playedAt": "2026-12-19T01:17:05Z"
+      "playedAt": "2026-12-19T12:10:38Z"
     },
     {
-      "title": "$500 Ounces (feat. Freddie Gibbs & Roc Marciano)",
-      "artist": "Westside Gunn",
-      "album": "Pray For Paris",
-      "art": "https://coverartarchive.org/release/c83434b5-d3ae-4307-9efa-cb99b04b03cd/30041237290-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/c83434b5-d3ae-4307-9efa-cb99b04b03cd/30041237290-250.jpg",
-      "url": "https://musicbrainz.org/recording/7ca773fd-dbcf-40f8-90f3-dc1f5ea8e07e",
-      "albumUrl": "https://listenbrainz.org/album/b75a3e17-5648-4f9d-9e94-3b1b97a8bf57/",
-      "nowPlaying": false,
-      "playedAt": "2026-12-19T01:12:52Z"
-    },
-    {
-      "title": "Feeding Time",
+      "title": "Earth To Sea",
       "artist": "M83",
-      "album": "I Wrote You a Letter",
-      "art": null,
-      "artSmall": null,
-      "url": "https://musicbrainz.org/recording/b9ec020c-3798-4c43-bf26-ab141972dd87",
-      "albumUrl": null,
+      "album": "Fantasy (Deluxe)",
+      "art": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-500.jpg",
+      "artSmall": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-250.jpg",
+      "url": "https://musicbrainz.org/recording/55473d7b-2edd-49ea-8ca8-afe0f6b8a4c7",
+      "albumUrl": "https://listenbrainz.org/album/f9f36abd-2bb7-4586-b422-26ae2287eb4a/",
       "nowPlaying": false,
-      "playedAt": "2026-12-19T00:46:52Z"
+      "playedAt": "2026-12-19T10:22:15Z"
     },
     {
-      "title": "Traces of Love",
+      "title": "Oceans Niagara",
       "artist": "M83",
-      "album": "I Wrote You a Letter",
-      "art": null,
-      "artSmall": null,
-      "url": "https://musicbrainz.org/recording/e9c6aa63-353f-4a21-8081-1b21aa9a6d13",
-      "albumUrl": null,
+      "album": "Fantasy (Deluxe)",
+      "art": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-500.jpg",
+      "artSmall": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-250.jpg",
+      "url": "https://musicbrainz.org/recording/7b3afbd0-de73-449c-851e-0654c171c48a",
+      "albumUrl": "https://listenbrainz.org/album/f9f36abd-2bb7-4586-b422-26ae2287eb4a/",
       "nowPlaying": false,
-      "playedAt": "2026-12-18T14:55:40Z"
+      "playedAt": "2026-12-19T10:06:57Z"
+    },
+    {
+      "title": "Water Deep",
+      "artist": "M83",
+      "album": "Fantasy (Deluxe)",
+      "art": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-500.jpg",
+      "artSmall": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-250.jpg",
+      "url": "https://musicbrainz.org/recording/deaeb144-2d69-46bf-95b5-0637f262ebcd",
+      "albumUrl": "https://listenbrainz.org/album/f9f36abd-2bb7-4586-b422-26ae2287eb4a/",
+      "nowPlaying": false,
+      "playedAt": "2026-12-19T10:02:52Z"
     }
   ],
   "albums": [
+    {
+      "album": "Metaphorical Music",
+      "artist": "Nujabes, Cise Starr",
+      "isTrack": false,
+      "art": null,
+      "artSmall": null,
+      "url": null,
+      "plays": 1,
+      "lastPlayedAt": "2026-12-19T12:10:38Z",
+      "nowPlaying": false,
+      "nowTrack": null,
+      "songs": 1
+    },
+    {
+      "album": "Fantasy (Deluxe)",
+      "artist": "M83",
+      "isTrack": false,
+      "art": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-500.jpg",
+      "artSmall": "https://coverartarchive.org/release/2dc30620-42a9-4f98-8300-017c62590c7c/35152761752-250.jpg",
+      "url": "https://listenbrainz.org/album/f9f36abd-2bb7-4586-b422-26ae2287eb4a/",
+      "plays": 3,
+      "lastPlayedAt": "2026-12-19T10:22:15Z",
+      "nowPlaying": false,
+      "nowTrack": null,
+      "songs": 3
+    },
+    {
+      "album": "I Wrote You A Letter",
+      "artist": "M83",
+      "isTrack": false,
+      "art": null,
+      "artSmall": null,
+      "url": null,
+      "plays": 4,
+      "lastPlayedAt": "2026-12-19T09:54:21Z",
+      "nowPlaying": false,
+      "nowTrack": null,
+      "songs": 4
+    },
     {
       "album": "Pray for Paris",
       "artist": "Westside Gunn",
@@ -55,19 +94,6 @@
       "url": "https://listenbrainz.org/album/b75a3e17-5648-4f9d-9e94-3b1b97a8bf57/",
       "plays": 2,
       "lastPlayedAt": "2026-12-19T01:17:05Z",
-      "nowPlaying": false,
-      "nowTrack": null,
-      "songs": 2
-    },
-    {
-      "album": "I Wrote You a Letter",
-      "artist": "M83",
-      "isTrack": false,
-      "art": null,
-      "artSmall": null,
-      "url": null,
-      "plays": 2,
-      "lastPlayedAt": "2026-12-19T00:46:52Z",
       "nowPlaying": false,
       "nowTrack": null,
       "songs": 2
@@ -97,32 +123,6 @@
       "nowPlaying": false,
       "nowTrack": null,
       "songs": 8
-    },
-    {
-      "album": "Culture II",
-      "artist": "Migos",
-      "isTrack": false,
-      "art": "https://coverartarchive.org/release/69817d99-9de1-41f6-9653-b3f70aabc533/19045741336-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/69817d99-9de1-41f6-9653-b3f70aabc533/19045741336-250.jpg",
-      "url": "https://listenbrainz.org/album/8050b694-681f-4c4b-bbcc-ca9100c889dd/",
-      "plays": 7,
-      "lastPlayedAt": "2026-12-14T19:46:28Z",
-      "nowPlaying": false,
-      "nowTrack": null,
-      "songs": 1
-    },
-    {
-      "album": "good kid, m.A.A.d city (Deluxe)",
-      "artist": "Kendrick Lamar",
-      "isTrack": false,
-      "art": "https://coverartarchive.org/release/ceb01f3f-3a63-4ad7-ad9e-7b9bd18f82d2/46277696375-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/ceb01f3f-3a63-4ad7-ad9e-7b9bd18f82d2/46277696375-250.jpg",
-      "url": "https://listenbrainz.org/album/499c19c8-0dab-4824-884b-6191d145e95b/",
-      "plays": 11,
-      "lastPlayedAt": "2026-12-14T19:30:10Z",
-      "nowPlaying": false,
-      "nowTrack": null,
-      "songs": 6
     }
   ]
 }
