@@ -1,63 +1,89 @@
 {
   "tracks": [
     {
-      "title": "Highs 2 Lows",
-      "artist": "Nujabes, Cise Starr",
-      "album": "Metaphorical Music",
+      "title": "Spiritual State",
+      "artist": "Nujabes, Uyama Hiroto",
+      "album": "Spiritual State",
       "art": null,
       "artSmall": null,
       "url": null,
       "albumUrl": null,
       "nowPlaying": false,
-      "playedAt": "2026-12-19T17:38:40Z"
+      "playedAt": "2026-12-20T03:21:22Z"
     },
     {
-      "title": "Highs 2 Lows",
-      "artist": "Nujabes, Cise Starr",
-      "album": "Metaphorical Music",
-      "art": null,
-      "artSmall": null,
-      "url": null,
-      "albumUrl": null,
+      "title": "Horizon",
+      "artist": "Nujabes",
+      "album": "Modal Soul",
+      "art": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-500.jpg",
+      "artSmall": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-250.jpg",
+      "url": "https://musicbrainz.org/recording/1eaea5e4-389c-4eec-92ce-ec9c60b735f5",
+      "albumUrl": "https://listenbrainz.org/album/bd62a5df-6643-3aef-b129-9d4e6e296022/",
       "nowPlaying": false,
-      "playedAt": "2026-12-19T15:31:40Z"
+      "playedAt": "2026-12-20T01:52:28Z"
     },
     {
-      "title": "Highs 2 Lows",
-      "artist": "Nujabes, Cise Starr",
-      "album": "Metaphorical Music",
-      "art": null,
-      "artSmall": null,
-      "url": null,
-      "albumUrl": null,
+      "title": "Light on the land",
+      "artist": "Nujabes",
+      "album": "Modal Soul",
+      "art": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-500.jpg",
+      "artSmall": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-250.jpg",
+      "url": "https://musicbrainz.org/recording/79ff874f-5d45-4356-b531-9c09e9a494cb",
+      "albumUrl": "https://listenbrainz.org/album/bd62a5df-6643-3aef-b129-9d4e6e296022/",
       "nowPlaying": false,
-      "playedAt": "2026-12-19T15:27:02Z"
+      "playedAt": "2026-12-20T01:45:07Z"
     },
     {
-      "title": "Highs 2 Lows",
-      "artist": "Nujabes, Cise Starr",
-      "album": "Metaphorical Music",
-      "art": null,
-      "artSmall": null,
-      "url": null,
-      "albumUrl": null,
+      "title": "sea of cloud",
+      "artist": "Nujabes",
+      "album": "Modal Soul",
+      "art": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-500.jpg",
+      "artSmall": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-250.jpg",
+      "url": "https://musicbrainz.org/recording/4e1b2e55-a5ab-4ab0-b5f1-ed1b36d31a8c",
+      "albumUrl": "https://listenbrainz.org/album/bd62a5df-6643-3aef-b129-9d4e6e296022/",
       "nowPlaying": false,
-      "playedAt": "2026-12-19T15:22:24Z"
+      "playedAt": "2026-12-20T01:41:11Z"
     }
   ],
   "albums": [
     {
-      "album": "Metaphorical Music",
-      "artist": "Nujabes, Cise Starr",
+      "album": "Spiritual State",
+      "artist": "Nujabes, Uyama Hiroto",
       "isTrack": false,
       "art": null,
       "artSmall": null,
       "url": null,
-      "plays": 41,
-      "lastPlayedAt": "2026-12-19T17:38:40Z",
+      "plays": 1,
+      "lastPlayedAt": "2026-12-20T03:21:22Z",
       "nowPlaying": false,
       "nowTrack": null,
       "songs": 1
+    },
+    {
+      "album": "Modal Soul",
+      "artist": "Nujabes",
+      "isTrack": false,
+      "art": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-500.jpg",
+      "artSmall": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-250.jpg",
+      "url": "https://listenbrainz.org/album/bd62a5df-6643-3aef-b129-9d4e6e296022/",
+      "plays": 14,
+      "lastPlayedAt": "2026-12-20T01:52:28Z",
+      "nowPlaying": false,
+      "nowTrack": null,
+      "songs": 14
+    },
+    {
+      "album": "Metaphorical Music",
+      "artist": "Nujabes",
+      "isTrack": false,
+      "art": "https://coverartarchive.org/release/941a3f75-661f-4e89-8381-cbf851bea6b6/4765069290-500.jpg",
+      "artSmall": "https://coverartarchive.org/release/941a3f75-661f-4e89-8381-cbf851bea6b6/4765069290-250.jpg",
+      "url": "https://listenbrainz.org/album/2e52bd6a-53e6-325c-925b-19eaa449db44/",
+      "plays": 50,
+      "lastPlayedAt": "2026-12-20T00:27:33Z",
+      "nowPlaying": false,
+      "nowTrack": null,
+      "songs": 8
     },
     {
       "album": "Fantasy (Deluxe)",
@@ -97,32 +123,6 @@
       "nowPlaying": false,
       "nowTrack": null,
       "songs": 2
-    },
-    {
-      "album": "Strictly 4 the Underground",
-      "artist": "CK The Spitta",
-      "isTrack": false,
-      "art": "https://coverartarchive.org/release/dfa5af6c-1ccc-4166-9468-91c8c92a9710/45372654648-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/dfa5af6c-1ccc-4166-9468-91c8c92a9710/45372654648-250.jpg",
-      "url": "https://listenbrainz.org/album/5572974c-1faa-4002-9770-407422097bba/",
-      "plays": 9,
-      "lastPlayedAt": "2026-12-14T21:58:36Z",
-      "nowPlaying": false,
-      "nowTrack": null,
-      "songs": 9
-    },
-    {
-      "album": "Alfredo 2",
-      "artist": "Freddie Gibbs & The Alchemist",
-      "isTrack": false,
-      "art": "https://coverartarchive.org/release/e581070c-0d27-4b62-a7aa-d465789285d9/42527657863-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/e581070c-0d27-4b62-a7aa-d465789285d9/42527657863-250.jpg",
-      "url": "https://listenbrainz.org/album/71a56463-11cf-4c0d-96cf-75c9acf53191/",
-      "plays": 6,
-      "lastPlayedAt": "2026-12-14T20:10:03Z",
-      "nowPlaying": false,
-      "nowTrack": null,
-      "songs": 6
     }
   ]
 }
