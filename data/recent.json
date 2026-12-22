@@ -1,51 +1,64 @@
 {
   "tracks": [
     {
-      "title": "Spiritual State",
-      "artist": "Nujabes, Uyama Hiroto",
-      "album": "Spiritual State",
+      "title": "Feels",
+      "artist": "M.anifest, Kwesi Arthur",
+      "album": "Feels",
       "art": null,
       "artSmall": null,
-      "url": null,
-      "albumUrl": null,
+      "url": "https://musicbrainz.org/recording/a78b876a-566d-4dc1-a94c-14ef1b4eb106",
+      "albumUrl": "https://listenbrainz.org/album/4bb26de4-eb6f-44c6-b5bb-548923033688/",
       "nowPlaying": false,
-      "playedAt": "2026-12-20T03:21:22Z"
+      "playedAt": "2026-12-22T07:07:51Z"
     },
     {
-      "title": "Horizon",
-      "artist": "Nujabes",
-      "album": "Modal Soul",
-      "art": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-250.jpg",
-      "url": "https://musicbrainz.org/recording/1eaea5e4-389c-4eec-92ce-ec9c60b735f5",
-      "albumUrl": "https://listenbrainz.org/album/bd62a5df-6643-3aef-b129-9d4e6e296022/",
+      "title": "Feels",
+      "artist": "M.anifest, Kwesi Arthur",
+      "album": "Feels",
+      "art": null,
+      "artSmall": null,
+      "url": "https://musicbrainz.org/recording/a78b876a-566d-4dc1-a94c-14ef1b4eb106",
+      "albumUrl": "https://listenbrainz.org/album/4bb26de4-eb6f-44c6-b5bb-548923033688/",
       "nowPlaying": false,
-      "playedAt": "2026-12-20T01:52:28Z"
+      "playedAt": "2026-12-22T07:04:00Z"
     },
     {
-      "title": "Light on the land",
-      "artist": "Nujabes",
-      "album": "Modal Soul",
-      "art": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-250.jpg",
-      "url": "https://musicbrainz.org/recording/79ff874f-5d45-4356-b531-9c09e9a494cb",
-      "albumUrl": "https://listenbrainz.org/album/bd62a5df-6643-3aef-b129-9d4e6e296022/",
+      "title": "Feels",
+      "artist": "M.anifest, Kwesi Arthur",
+      "album": "Feels",
+      "art": null,
+      "artSmall": null,
+      "url": "https://musicbrainz.org/recording/a78b876a-566d-4dc1-a94c-14ef1b4eb106",
+      "albumUrl": "https://listenbrainz.org/album/4bb26de4-eb6f-44c6-b5bb-548923033688/",
       "nowPlaying": false,
-      "playedAt": "2026-12-20T01:45:07Z"
+      "playedAt": "2026-12-22T07:00:13Z"
     },
     {
-      "title": "sea of cloud",
-      "artist": "Nujabes",
-      "album": "Modal Soul",
-      "art": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-250.jpg",
-      "url": "https://musicbrainz.org/recording/4e1b2e55-a5ab-4ab0-b5f1-ed1b36d31a8c",
-      "albumUrl": "https://listenbrainz.org/album/bd62a5df-6643-3aef-b129-9d4e6e296022/",
+      "title": "Feels",
+      "artist": "M.anifest, Kwesi Arthur",
+      "album": "Feels",
+      "art": null,
+      "artSmall": null,
+      "url": "https://musicbrainz.org/recording/a78b876a-566d-4dc1-a94c-14ef1b4eb106",
+      "albumUrl": "https://listenbrainz.org/album/4bb26de4-eb6f-44c6-b5bb-548923033688/",
       "nowPlaying": false,
-      "playedAt": "2026-12-20T01:41:11Z"
+      "playedAt": "2026-12-22T06:56:25Z"
     }
   ],
   "albums": [
+    {
+      "album": "Feels",
+      "artist": "M.anifest, Kwesi Arthur",
+      "isTrack": false,
+      "art": null,
+      "artSmall": null,
+      "url": "https://listenbrainz.org/album/4bb26de4-eb6f-44c6-b5bb-548923033688/",
+      "plays": 13,
+      "lastPlayedAt": "2026-12-22T07:07:51Z",
+      "nowPlaying": false,
+      "nowTrack": null,
+      "songs": 1
+    },
     {
       "album": "Spiritual State",
       "artist": "Nujabes, Uyama Hiroto",
@@ -110,19 +123,6 @@
       "nowPlaying": false,
       "nowTrack": null,
       "songs": 4
-    },
-    {
-      "album": "Pray for Paris",
-      "artist": "Westside Gunn",
-      "isTrack": false,
-      "art": "https://coverartarchive.org/release/c83434b5-d3ae-4307-9efa-cb99b04b03cd/30041237290-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/c83434b5-d3ae-4307-9efa-cb99b04b03cd/30041237290-250.jpg",
-      "url": "https://listenbrainz.org/album/b75a3e17-5648-4f9d-9e94-3b1b97a8bf57/",
-      "plays": 2,
-      "lastPlayedAt": "2026-12-19T01:17:05Z",
-      "nowPlaying": false,
-      "nowTrack": null,
-      "songs": 2
     }
   ]
 }
