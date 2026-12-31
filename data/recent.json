@@ -1,48 +1,48 @@
 {
   "tracks": [
     {
-      "title": "Highs 2 Lows",
-      "artist": "Nujabes, Cise Starr",
+      "title": "F.I.L.O.",
+      "artist": "Nujabes, Shing02",
       "album": "Metaphorical Music",
       "art": null,
       "artSmall": null,
       "url": null,
       "albumUrl": null,
       "nowPlaying": false,
-      "playedAt": "2026-12-31T09:23:45Z"
+      "playedAt": "2026-12-31T14:23:56Z"
     },
     {
-      "title": "Highs 2 Lows",
-      "artist": "Nujabes, Cise Starr",
+      "title": "Latitude -remix",
+      "artist": "Nujabes, Five Deez",
       "album": "Metaphorical Music",
       "art": null,
       "artSmall": null,
       "url": null,
       "albumUrl": null,
       "nowPlaying": false,
-      "playedAt": "2026-12-31T09:19:06Z"
+      "playedAt": "2026-12-31T10:34:21Z"
     },
     {
-      "title": "Highs 2 Lows",
-      "artist": "Nujabes, Cise Starr",
+      "title": "Next view",
+      "artist": "Nujabes, Uyama Hiroto",
       "album": "Metaphorical Music",
       "art": null,
       "artSmall": null,
       "url": null,
       "albumUrl": null,
       "nowPlaying": false,
-      "playedAt": "2026-12-31T09:14:27Z"
+      "playedAt": "2026-12-31T10:30:24Z"
     },
     {
-      "title": "Highs 2 Lows",
-      "artist": "Nujabes, Cise Starr",
+      "title": "A day by atmosphere supreme",
+      "artist": "Nujabes",
       "album": "Metaphorical Music",
-      "art": null,
-      "artSmall": null,
-      "url": null,
-      "albumUrl": null,
+      "art": "https://coverartarchive.org/release/941a3f75-661f-4e89-8381-cbf851bea6b6/4765069290-500.jpg",
+      "artSmall": "https://coverartarchive.org/release/941a3f75-661f-4e89-8381-cbf851bea6b6/4765069290-250.jpg",
+      "url": "https://musicbrainz.org/recording/934f782b-9246-4fa9-bfd3-d40d9d8858ae",
+      "albumUrl": "https://listenbrainz.org/album/2e52bd6a-53e6-325c-925b-19eaa449db44/",
       "nowPlaying": false,
-      "playedAt": "2026-12-31T09:09:49Z"
+      "playedAt": "2026-12-31T10:25:48Z"
     }
   ],
   "albums": [
@@ -53,11 +53,11 @@
       "art": "https://coverartarchive.org/release/941a3f75-661f-4e89-8381-cbf851bea6b6/4765069290-500.jpg",
       "artSmall": "https://coverartarchive.org/release/941a3f75-661f-4e89-8381-cbf851bea6b6/4765069290-250.jpg",
       "url": "https://listenbrainz.org/album/2e52bd6a-53e6-325c-925b-19eaa449db44/",
-      "plays": 12,
-      "lastPlayedAt": "2026-12-31T09:23:45Z",
+      "plays": 29,
+      "lastPlayedAt": "2026-12-31T14:23:56Z",
       "nowPlaying": false,
       "nowTrack": null,
-      "songs": 5
+      "songs": 13
     },
     {
       "album": "Luv(sic) Hexalogy",
