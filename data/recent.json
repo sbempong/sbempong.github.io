@@ -1,51 +1,64 @@
 {
   "tracks": [
     {
-      "title": "Luv (sic) Grand Finale",
-      "artist": "Nujabes, Shing02",
-      "album": "Luv(sic) Hexalogy",
-      "art": "https://coverartarchive.org/release/a260dd05-4044-44e1-a5b9-81987d2a13e6/33996132437-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/a260dd05-4044-44e1-a5b9-81987d2a13e6/33996132437-250.jpg",
-      "url": "https://musicbrainz.org/recording/279c0386-773d-4c19-912d-65320aefa3c5",
-      "albumUrl": "https://listenbrainz.org/album/83eeced2-ae59-4482-b92d-8aace6dbbe80/",
-      "nowPlaying": false,
-      "playedAt": "2026-12-30T01:50:42Z"
-    },
-    {
-      "title": "The Final View",
-      "artist": "Nujabes",
+      "title": "Highs 2 Lows",
+      "artist": "Nujabes, Cise Starr",
       "album": "Metaphorical Music",
-      "art": "https://coverartarchive.org/release/941a3f75-661f-4e89-8381-cbf851bea6b6/4765069290-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/941a3f75-661f-4e89-8381-cbf851bea6b6/4765069290-250.jpg",
-      "url": "https://musicbrainz.org/recording/124f1f8e-dd1e-43ed-a699-71a89c83366e",
-      "albumUrl": "https://listenbrainz.org/album/2e52bd6a-53e6-325c-925b-19eaa449db44/",
-      "nowPlaying": false,
-      "playedAt": "2026-12-30T00:45:55Z"
-    },
-    {
-      "title": "battlecry",
-      "artist": "Nujabes, Shing02",
-      "album": "samurai champloo music record departure",
       "art": null,
       "artSmall": null,
       "url": null,
       "albumUrl": null,
       "nowPlaying": false,
-      "playedAt": "2026-12-30T00:42:19Z"
+      "playedAt": "2026-12-31T09:23:45Z"
     },
     {
-      "title": "reflection eternal",
-      "artist": "Nujabes",
-      "album": "Modal Soul",
-      "art": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/9f3a4a9b-5741-4a3b-9350-10940ce8bbf3/22229285708-250.jpg",
-      "url": "https://musicbrainz.org/recording/0562f869-04b3-444d-a5ad-27cbb2aca8bc",
-      "albumUrl": "https://listenbrainz.org/album/bd62a5df-6643-3aef-b129-9d4e6e296022/",
+      "title": "Highs 2 Lows",
+      "artist": "Nujabes, Cise Starr",
+      "album": "Metaphorical Music",
+      "art": null,
+      "artSmall": null,
+      "url": null,
+      "albumUrl": null,
       "nowPlaying": false,
-      "playedAt": "2026-12-30T00:38:56Z"
+      "playedAt": "2026-12-31T09:19:06Z"
+    },
+    {
+      "title": "Highs 2 Lows",
+      "artist": "Nujabes, Cise Starr",
+      "album": "Metaphorical Music",
+      "art": null,
+      "artSmall": null,
+      "url": null,
+      "albumUrl": null,
+      "nowPlaying": false,
+      "playedAt": "2026-12-31T09:14:27Z"
+    },
+    {
+      "title": "Highs 2 Lows",
+      "artist": "Nujabes, Cise Starr",
+      "album": "Metaphorical Music",
+      "art": null,
+      "artSmall": null,
+      "url": null,
+      "albumUrl": null,
+      "nowPlaying": false,
+      "playedAt": "2026-12-31T09:09:49Z"
     }
   ],
   "albums": [
+    {
+      "album": "Metaphorical Music",
+      "artist": "Nujabes",
+      "isTrack": false,
+      "art": "https://coverartarchive.org/release/941a3f75-661f-4e89-8381-cbf851bea6b6/4765069290-500.jpg",
+      "artSmall": "https://coverartarchive.org/release/941a3f75-661f-4e89-8381-cbf851bea6b6/4765069290-250.jpg",
+      "url": "https://listenbrainz.org/album/2e52bd6a-53e6-325c-925b-19eaa449db44/",
+      "plays": 12,
+      "lastPlayedAt": "2026-12-31T09:23:45Z",
+      "nowPlaying": false,
+      "nowTrack": null,
+      "songs": 5
+    },
     {
       "album": "Luv(sic) Hexalogy",
       "artist": "Nujabes, Shing02",
@@ -55,19 +68,6 @@
       "url": "https://listenbrainz.org/album/83eeced2-ae59-4482-b92d-8aace6dbbe80/",
       "plays": 5,
       "lastPlayedAt": "2026-12-30T01:50:42Z",
-      "nowPlaying": false,
-      "nowTrack": null,
-      "songs": 4
-    },
-    {
-      "album": "Metaphorical Music",
-      "artist": "Nujabes",
-      "isTrack": false,
-      "art": "https://coverartarchive.org/release/941a3f75-661f-4e89-8381-cbf851bea6b6/4765069290-500.jpg",
-      "artSmall": "https://coverartarchive.org/release/941a3f75-661f-4e89-8381-cbf851bea6b6/4765069290-250.jpg",
-      "url": "https://listenbrainz.org/album/2e52bd6a-53e6-325c-925b-19eaa449db44/",
-      "plays": 4,
-      "lastPlayedAt": "2026-12-30T00:45:55Z",
       "nowPlaying": false,
       "nowTrack": null,
       "songs": 4
